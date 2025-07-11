@@ -98,12 +98,17 @@ async def update_product(product_id: int, product: ProductDTO, db: AsyncSession 
     if not db_product:
         raise HTTPException(status_code=400, detail="Product not registered")
 
-    db_product.name = product.name
-    db_product.price = product.price
-    db_product.description = product.description
-    db_product.stock = product.stock
+    if product.name:
+        db_product.name = product.name
+    if product.price:
+        db_product.price = product.price
+    if product.description:
+        db_product.description = product.description
+    if product.stock:
+        db_product.stock = product.stock
 
     await db.commit()
+    await db.refresh(db_product)
     return db_product
 
 
