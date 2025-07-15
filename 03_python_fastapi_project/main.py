@@ -1,7 +1,7 @@
 from contextlib import asynccontextmanager
 from typing import List
 
-from fastapi import Depends, FastAPI, HTTPException, Response
+from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -10,6 +10,8 @@ from config import settings
 from database import User, Product, create_tables, get_db
 
 app = FastAPI(title=settings.app_name)
+
+# --- User Data ----------------------------------------------------------------
 
 class UserCreate(BaseModel):
     name: str
@@ -25,7 +27,23 @@ class UserResponse(BaseModel):
         from_attributes = True
 
 
-class ProductDTO(BaseModel):
+# --- Product Data -------------------------------------------------------------
+
+class ProductCreateRequest(BaseModel):
+    name: str
+    price: float
+    description: str | None = None
+    stock: int
+
+
+class ProductUpdateRequest(BaseModel):
+    name: str | None = None
+    price: float | None = None
+    description: str | None = None
+    stock: int | None = None
+
+
+class ProductResponse(BaseModel):
     id: int | None = None
     name: str
     price: float
@@ -42,10 +60,13 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title=settings.app_name, lifespan=lifespan)
 
 
+# --- Root Endpoint ------------------------------------------------------------
+
 @app.get("/")
 async def root():
     return {"message": "Welcome to Gulesz's Store API"}
 
+# --- User Endpoints -----------------------------------------------------------
 
 @app.get("/users/", response_model=List[UserResponse])
 async def get_users(db: AsyncSession = Depends(get_db)):
@@ -69,15 +90,22 @@ async def create_user(user: UserCreate, db: AsyncSession = Depends(get_db)):
     return db_user
 
 
-@app.get("/products/", response_model=List[ProductDTO])
+# --- Product Endpoints --------------------------------------------------------
+
+@app.get("/products/", response_model=List[ProductResponse])
 async def get_products(db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(Product))
     products = result.scalars().all()
     return products
 
 
-@app.post("/products/", response_model=ProductDTO, status_code=201)
-async def create_product(product: ProductDTO, db: AsyncSession = Depends(get_db)):
+@app.get("/products/{product_id}", response_model=ProductResponse)
+async def get_products(product_id: int, db: AsyncSession = Depends(get_db)):
+    return await db.get(Product, product_id)
+
+
+@app.post("/products/", response_model=ProductResponse, status_code=201)
+async def create_product(product: ProductCreateRequest, db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(Product).filter(Product.name == product.name))
     db_product = result.first()
 
@@ -91,8 +119,8 @@ async def create_product(product: ProductDTO, db: AsyncSession = Depends(get_db)
     return db_product
 
 
-@app.put("/products/{product_id}", response_model=ProductDTO)
-async def update_product(product_id: int, product: ProductDTO, db: AsyncSession = Depends(get_db)):
+@app.put("/products/{product_id}", response_model=ProductResponse)
+async def update_product(product_id: int, product: ProductUpdateRequest, db: AsyncSession = Depends(get_db)):
     db_product = await db.get(Product, product_id)
 
     if not db_product:
@@ -122,6 +150,8 @@ async def delete_product(product_id: int, db: AsyncSession = Depends(get_db)):
     await db.delete(db_product)
     await db.commit()
 
+
+# --- Main ---------------------------------------------------------------------
 
 if __name__ == "__main__":
     import uvicorn
