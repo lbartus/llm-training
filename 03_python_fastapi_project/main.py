@@ -101,7 +101,12 @@ async def get_products(db: AsyncSession = Depends(get_db)):
 
 @app.get("/products/{product_id}", response_model=ProductResponse)
 async def get_products(product_id: int, db: AsyncSession = Depends(get_db)):
-    return await db.get(Product, product_id)
+    db_product = await db.get(Product, product_id)
+
+    if not db_product:
+        raise HTTPException(status_code=400, detail="Product not registered")
+
+    return db_product
 
 
 @app.post("/products/", response_model=ProductResponse, status_code=201)
