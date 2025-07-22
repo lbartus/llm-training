@@ -1,54 +1,10 @@
 from contextlib import asynccontextmanager
-from typing import List
 
-from fastapi import Depends, FastAPI, HTTPException
-from pydantic import BaseModel
-from sqlalchemy import select
-from sqlalchemy.ext.asyncio import AsyncSession
+from fastapi import FastAPI
 
 from config import settings
-from database import User, Product, create_tables, get_db
-
-app = FastAPI(title=settings.app_name)
-
-# --- User Data ----------------------------------------------------------------
-
-class UserCreate(BaseModel):
-    name: str
-    email: str
-
-
-class UserResponse(BaseModel):
-    id: int
-    name: str
-    email: str
-
-    class Config:
-        from_attributes = True
-
-
-# --- Product Data -------------------------------------------------------------
-
-class ProductCreateRequest(BaseModel):
-    name: str
-    price: float
-    description: str | None = None
-    stock: int
-
-
-class ProductUpdateRequest(BaseModel):
-    name: str | None = None
-    price: float | None = None
-    description: str | None = None
-    stock: int | None = None
-
-
-class ProductResponse(BaseModel):
-    id: int | None = None
-    name: str
-    price: float
-    description: str | None = None
-    stock: int
+from database import create_tables
+from routers import products, users
 
 
 @asynccontextmanager
@@ -59,101 +15,15 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title=settings.app_name, lifespan=lifespan)
 
+app.include_router(users.router)
+app.include_router(products.router)
+
 
 # --- Root Endpoint ------------------------------------------------------------
 
 @app.get("/")
 async def root():
     return {"message": "Welcome to Gulesz's Store API"}
-
-# --- User Endpoints -----------------------------------------------------------
-
-@app.get("/users/", response_model=List[UserResponse])
-async def get_users(db: AsyncSession = Depends(get_db)):
-    result = await db.execute(select(User))
-    users = result.scalars().all()
-    return users
-
-
-@app.post("/users/", response_model=UserResponse)
-async def create_user(user: UserCreate, db: AsyncSession = Depends(get_db)):
-    result = await db.execute(select(User).filter(User.email == user.email))
-    db_user = result.first()
-
-    if db_user:
-        raise HTTPException(status_code=400, detail="Email already registered")
-
-    db_user = User(name=user.name, email=user.email)
-    db.add(db_user)
-    await db.commit()
-    await db.refresh(db_user)
-    return db_user
-
-
-# --- Product Endpoints --------------------------------------------------------
-
-@app.get("/products/", response_model=List[ProductResponse])
-async def get_products(db: AsyncSession = Depends(get_db)):
-    result = await db.execute(select(Product))
-    products = result.scalars().all()
-    return products
-
-
-@app.get("/products/{product_id}", response_model=ProductResponse)
-async def get_products(product_id: int, db: AsyncSession = Depends(get_db)):
-    db_product = await db.get(Product, product_id)
-
-    if not db_product:
-        raise HTTPException(status_code=400, detail="Product not registered")
-
-    return db_product
-
-
-@app.post("/products/", response_model=ProductResponse, status_code=201)
-async def create_product(product: ProductCreateRequest, db: AsyncSession = Depends(get_db)):
-    result = await db.execute(select(Product).filter(Product.name == product.name))
-    db_product = result.first()
-
-    if db_product:
-        raise HTTPException(status_code=400, detail="Product already registered")
-
-    db_product = Product(name=product.name, price=product.price, description=product.description, stock=product.stock)
-    db.add(db_product)
-    await db.commit()
-    await db.refresh(db_product)
-    return db_product
-
-
-@app.put("/products/{product_id}", response_model=ProductResponse)
-async def update_product(product_id: int, product: ProductUpdateRequest, db: AsyncSession = Depends(get_db)):
-    db_product = await db.get(Product, product_id)
-
-    if not db_product:
-        raise HTTPException(status_code=400, detail="Product not registered")
-
-    if product.name:
-        db_product.name = product.name
-    if product.price:
-        db_product.price = product.price
-    if product.description:
-        db_product.description = product.description
-    if product.stock:
-        db_product.stock = product.stock
-
-    await db.commit()
-    await db.refresh(db_product)
-    return db_product
-
-
-@app.delete("/products/{product_id}", status_code=204)
-async def delete_product(product_id: int, db: AsyncSession = Depends(get_db)):
-    db_product = await db.get(Product, product_id)
-
-    if not db_product:
-        raise HTTPException(status_code=404, detail="Product not found")
-
-    await db.delete(db_product)
-    await db.commit()
 
 
 # --- Main ---------------------------------------------------------------------
