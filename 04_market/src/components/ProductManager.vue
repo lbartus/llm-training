@@ -296,6 +296,8 @@ onMounted(() => {
   border-radius: 4px;
   background-color: rgba(255, 255, 255, 0.1);
   color: rgba(255, 255, 255, 0.9);
+  box-sizing: border-box;
+  max-width: 100%;
 }
 
 .form-group input:focus,
@@ -323,6 +325,8 @@ button:disabled {
   display: flex;
   gap: 8px;
   margin-top: 12px;
+  justify-content: center;
+  align-items: center;
 }
 
 .edit-btn {
@@ -360,6 +364,18 @@ button:disabled {
   border-radius: 8px;
   padding: 15px;
   background-color: rgba(255, 255, 255, 0.05);
+  min-width: 0; /* Prevent flex content from overflowing */
+}
+
+.edit-form {
+  width: 100%;
+}
+
+.edit-form .form-group input,
+.edit-form .form-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  max-width: 100%;
 }
 
 .price {
@@ -367,6 +383,7 @@ button:disabled {
   font-weight: bold;
   color: #60a5fa;
   margin: 10px 0;
+  word-break: break-word;
 }
 
 .loading, .no-products {
