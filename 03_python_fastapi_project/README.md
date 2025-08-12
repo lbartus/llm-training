@@ -63,6 +63,40 @@ curl -X POST "http://localhost:8000/users/" \
 curl -X GET "http://localhost:8000/users/"
 ```
 
+### Create a product
+
+```bash
+curl -X POST "http://localhost:8000/products/" \
+     -H "Content-Type: application/json" \
+     -d '{"name": "hat", "price": 10, "stock": 5}'
+```
+
+### Get all products
+
+```bash
+curl -X GET "http://localhost:8000/products/"
+```
+
+### Update a product
+
+```bash
+curl -X PUT "http://localhost:8000/products/1" \
+     -H "Content-Type: application/json" \
+     -d '{"price": 20, "stock": 10}'
+```
+
+### Delete a product
+
+```bash
+curl -X DELETE "http://localhost:8000/products/1"
+```
+
+### Get a product
+
+```bash
+curl -X GET "http://localhost:8000/products/1"
+```
+
 ## Configuration
 
 Create a `.env` file in the project root to customize settings:
