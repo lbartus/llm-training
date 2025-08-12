@@ -130,10 +130,11 @@ onMounted(() => {
 }
 
 .add-product-form {
-  background-color: #f9fafb;
+  background-color: rgba(255, 255, 255, 0.05);
   padding: 20px;
   border-radius: 8px;
   margin: 20px 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .form-group {
@@ -143,13 +144,24 @@ onMounted(() => {
 .form-group label {
   display: block;
   margin-bottom: 5px;
+  color: rgba(255, 255, 255, 0.9);
 }
 
-.form-group input {
+.form-group input,
+.form-group textarea {
   width: 100%;
   padding: 8px;
-  border: 1px solid #d1d5db;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background-color: rgba(255, 255, 255, 0.15);
 }
 
 button {
@@ -178,21 +190,22 @@ button:disabled {
 }
 
 .product-card {
-  border: 1px solid #e5e7eb;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
   padding: 15px;
+  background-color: rgba(255, 255, 255, 0.05);
 }
 
 .price {
   font-size: 1.25rem;
   font-weight: bold;
-  color: #3b82f6;
+  color: #60a5fa;
   margin: 10px 0;
 }
 
 .loading, .no-products {
   text-align: center;
   padding: 20px;
-  color: #6b7280;
+  color: rgba(255, 255, 255, 0.6);
 }
 </style>
