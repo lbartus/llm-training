@@ -1,0 +1,34 @@
+LLM training notes:
+
+## Task #5
+
+The MCP definition should be set in the `.vscode/mcp.json` file.
+
+```json
+{
+  "servers": {
+    "Framelink Figma MCP": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "figma-developer-mcp",
+        "--figma-api-key=<Put your generated Figma Token, see instructions on: https://www.framelink.ai/docs/quickstart>",
+        "--stdio"
+      ],
+      "type": "stdio"
+    }
+  }
+}
+```
+
+GLAB CLI installed as ordinary Ubuntu package, with the `sudo apt install glab` command. The installed version is: `glab version 1.36.0`. On the homepage there are newer versions listed, hope I can deal with this version.
+
+I had to login to the Gitlab with the `glab auth login` command filling the repository name and the token created with `api, `read_repository` and `write_repository` permissions. The authorization status can be checked with the `glab auth status` command.
+
+I created the issue: https://git.edu.codespring.ro/llm-trainings-repos/bartuslevente_llm_training/-/issues/1
+
+The issue can be accessed from the glab cli, but when the tool is run by the agent, it did not output the issue content on the stdout. I had to do that manually, and instruct the agent to read the issue description from the file.
+
+The design is ok, small changes needed, but fixed with the help of the agent.
+
+Changes committed in a new branch, merge request created. All with the help of the agent. I just to make sure that the current terminal is not blocked by a running instance, otherwise the command line command that the agent tries to run might block.
