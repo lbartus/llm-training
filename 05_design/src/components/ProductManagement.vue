@@ -26,19 +26,19 @@
       <div
         v-for="product in filteredProducts"
         :key="product.id"
-        class="rounded-lg border border-gray-200 bg-card p-4"
+        class="rounded-lg border border-gray-200 bg-card p-4 flex flex-col min-h-[200px]"
       >
         <div class="mb-4">
           <h4 class="text-base font-normal text-primary">{{ product.name }}</h4>
         </div>
-        <div class="space-y-4">
+        <div class="space-y-4 flex-grow">
           <p class="text-sm text-secondary">{{ product.description }}</p>
           <div class="flex items-center justify-between">
             <span class="text-sm text-secondary">Stock: {{ product.stock }}</span>
             <span class="text-sm font-medium text-primary">${{ product.price.toFixed(2) }}</span>
           </div>
         </div>
-        <div class="mt-4 flex items-center gap-2">
+        <div class="flex items-center gap-2 mt-auto pt-4">
           <button
             @click="viewProduct(product)"
             class="inline-flex items-center rounded-sm border border-gray-200 px-4 py-1.5 text-xs font-medium text-primary"
