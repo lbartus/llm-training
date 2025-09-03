@@ -32,8 +32,8 @@ def startguessing(start, end):
         finally:
             pass # empty block is a syntax error, so we do nothing with pass
 
-        if guess < 1 or guess > 100: # logical operators: or, and
-            print("Please guess a number between 1 and 100.")
+        if guess < start or guess > end: # logical operators: or, and
+            print(f"Please guess a number between {start} and {end}.")
             attempts -= 1
         elif guess < secret: # elif instead of 'else if'
             print(f"Too low! ({guess})")

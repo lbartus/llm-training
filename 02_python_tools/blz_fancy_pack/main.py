@@ -1,4 +1,4 @@
-from src.guessing.core import startguessing
+from src.blz_fancy_pack.core import startguessing
 
 def main():
     print("Hello from blz-fancy-pack!")
