@@ -4,7 +4,8 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from database import User, get_db
+from database import get_db
+from models.user_product import User
 from schemas import UserCreate, UserResponse
 
 router = APIRouter()

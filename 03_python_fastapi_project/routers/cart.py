@@ -2,8 +2,9 @@ from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import select, update, delete
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.exc import IntegrityError
-from database import Product, get_db
-from cart_models import CartItem
+from database import get_db
+from models.user_product import Product
+from models.cart import CartItem
 from schemas import CartItemRequest, CartItemResponse, CartResponse, ProductResponse
 
 router = APIRouter()
