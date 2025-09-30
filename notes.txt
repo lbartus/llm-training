@@ -32,3 +32,15 @@ The issue can be accessed from the glab cli, but when the tool is run by the age
 The design is ok, small changes needed, but fixed with the help of the agent.
 
 Changes committed in a new branch, merge request created. All with the help of the agent. I just to make sure that the current terminal is not blocked by a running instance, otherwise the command line command that the agent tries to run might block.
+
+# Task #6
+
+Use AI tool for automatic PR review.
+
+# Presentation #7
+
+LangChain, a composable framework, connects developers to the LL ecosystem
+
+Ökoszisztéma, bővíthető, formalizálja az LLM-ben használt fogalmakat és keretet ad ezeknek a használatára.
+
+language chain: nyelvi elemek összeláncolása

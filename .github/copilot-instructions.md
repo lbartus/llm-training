@@ -14,7 +14,7 @@ This project consists of two main components:
      - `routers/products.py`: Product CRUD endpoints
      - `schemas.py`: Pydantic models for request/response validation
 
-2. **Vue.js Frontend** (`04_market/`)
+2. **Vue.js Frontend** (`06_review/`)
    - Vue 3 with TypeScript and Vite
    - Pinia for state management
    - Dark theme with responsive design
@@ -36,7 +36,7 @@ uv run uvicorn main:app --reload  # Start dev server
 
 ### Frontend (Vue.js)
 ```bash
-cd 04_market
+cd 06_review
 npm install
 npm run dev
 ```
