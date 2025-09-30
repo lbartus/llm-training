@@ -28,8 +28,15 @@
         :key="product.id"
         class="rounded-lg border border-gray-200 bg-card p-4 flex flex-col min-h-[200px]"
       >
-        <div class="mb-4">
+        <div class="mb-4 flex justify-between items-start">
           <h4 class="text-base font-normal text-primary">{{ product.name }}</h4>
+          <button
+            :disabled="product.stock === 0 || cartStore.loading"
+            @click="handleAddToCart(product)"
+            class="inline-flex items-center rounded-sm bg-success hover:bg-success-hover disabled:opacity-50 disabled:cursor-not-allowed px-2 py-1.5 text-xs font-medium text-white min-w-[28px] justify-center z-10"
+          >
+            <PlusIcon class="h-4 w-4" />
+          </button>
         </div>
         <div class="space-y-4 flex-grow">
           <p class="text-sm text-secondary">{{ product.description }}</p>
@@ -59,13 +66,7 @@
           >
             <TrashIcon class="h-3.5 w-3.5 text-white" />
           </button>
-          <button
-            :disabled="product.stock === 0 || cartStore.loading"
-            @click="handleAddToCart(product)"
-            class="inline-flex items-center rounded-sm bg-success px-2 py-1.5 text-xs font-medium text-white"
-          >
-            <span>+</span>
-          </button>
+
         </div>
       </div>
     </div>
