@@ -33,6 +33,7 @@ class ProductUpdateRequest(BaseModel):
     stock: int | None = None
 
 
+
 class ProductResponse(BaseModel):
     id: int
     name: str
@@ -42,3 +43,21 @@ class ProductResponse(BaseModel):
 
     class Config:
         from_attributes = True
+
+# --- Cart Schemas ------------------------------------------------------------
+class CartItemRequest(BaseModel):
+    product_id: int
+    quantity: int = 1
+
+class CartItemResponse(BaseModel):
+    id: int
+    product_id: int
+    quantity: int
+    product: ProductResponse
+
+    class Config:
+        from_attributes = True
+
+class CartResponse(BaseModel):
+    items: list[CartItemResponse]
+    total: float

@@ -59,11 +59,20 @@
           >
             <TrashIcon class="h-3.5 w-3.5 text-white" />
           </button>
+          <button
+            :disabled="product.stock === 0 || cartStore.loading"
+            @click="handleAddToCart(product)"
+            class="inline-flex items-center rounded-sm bg-success px-2 py-1.5 text-xs font-medium text-white"
+          >
+            <span>+</span>
+          </button>
         </div>
       </div>
     </div>
 
-    <!-- Add Product Dialog -->
+  <!-- Mini Cart -->
+  <MiniCart />
+  <!-- Add Product Dialog -->
     <DialogComponent v-model="showAddDialog" title="Add New Product">
       <form @submit.prevent="handleAddProduct" class="space-y-4">
         <div class="space-y-2">
@@ -246,9 +255,12 @@ import {
 } from '@heroicons/vue/24/outline'
 import { useProductStore } from '@/stores/products'
 import type { Product } from '@/stores/products'
+import { useCartStore } from '@/stores/cart'
+import MiniCart from './MiniCart.vue'
 import DialogComponent from './DialogComponent.vue'
 
 const store = useProductStore()
+const cartStore = useCartStore()
 const searchQuery = ref('')
 const showAddDialog = ref(false)
 const showEditDialog = ref(false)
@@ -275,6 +287,8 @@ const filteredProducts = computed(() => {
 
 onMounted(async () => {
   await store.fetchProducts()
+  await cartStore.fetchCart()
+  cartStore.loadCartFromStorage()
 })
 
 function viewProduct(product: Product) {
@@ -328,6 +342,15 @@ async function handleDeleteProduct() {
     selectedProduct.value = null
   } catch (error) {
     console.error('Failed to delete product:', error)
+  }
+}
+
+async function handleAddToCart(product: Product) {
+  try {
+    await cartStore.addToCart(product.id, 1)
+    await store.fetchProducts() // refresh stock
+  } catch (e) {
+    // error handled in cartStore
   }
 }
 </script>
