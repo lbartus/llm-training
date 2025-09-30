@@ -55,6 +55,15 @@ export const useCartStore = defineStore('cart', {
         const response = await axios.post('http://localhost:8000/cart/remove', { product_id: productId, quantity })
         this.cart = response.data
         localStorage.setItem('cart', JSON.stringify(this.cart))
+        
+        // Update product stock in the product store
+        const productStore = useProductStore()
+        const product = productStore.products.find(p => p.id === productId)
+        if (product) {
+          await productStore.updateProduct(productId, {
+            stock: product.stock + quantity
+          })
+        }
       } catch (error: any) {
         this.error = error?.response?.data?.detail || 'Failed to remove from cart'
         throw error

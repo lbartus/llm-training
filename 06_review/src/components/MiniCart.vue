@@ -9,8 +9,16 @@
           <span class="text-xs text-gray-500 dark:text-gray-400 ml-1">@ ${{ item.product.price.toFixed(2) }}</span>
         </div>
         <div class="flex items-center gap-3">
-          <span class="text-xs text-gray-500 dark:text-gray-400">x{{ item.quantity }}</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400 min-w-[1.5rem] text-center">x{{ item.quantity }}</span>
           <span class="text-sm font-medium text-gray-900 dark:text-white">${{ (item.product.price * item.quantity).toFixed(2) }}</span>
+          <button 
+            @click="cartStore.removeFromCart(item.product_id)"
+            class="w-6 h-6 flex items-center justify-center rounded-full bg-gray-100 dark:bg-gray-700 hover:bg-red-100 dark:hover:bg-red-900/50 text-gray-500 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 transition-all"
+            title="Remove one item"
+          >
+            <span class="sr-only">Remove one item</span>
+            <span class="text-base font-medium">−</span>
+          </button>
         </div>
       </div>
       <div class="border-t border-gray-200 dark:border-gray-700 mt-2 pt-2 flex justify-between items-center">
