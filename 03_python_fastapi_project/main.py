@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from config import settings
 from database import create_tables
 from routers import products, users
+from routers import cart
 
 
 @asynccontextmanager
@@ -25,8 +26,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 app.include_router(users.router)
 app.include_router(products.router)
+app.include_router(cart.router)
 
 
 # --- Root Endpoint ------------------------------------------------------------

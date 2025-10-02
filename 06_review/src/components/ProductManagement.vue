@@ -28,8 +28,15 @@
         :key="product.id"
         class="rounded-lg border border-gray-200 bg-card p-4 flex flex-col min-h-[200px]"
       >
-        <div class="mb-4">
+        <div class="mb-4 flex justify-between items-start">
           <h4 class="text-base font-normal text-primary">{{ product.name }}</h4>
+          <button
+            :disabled="product.stock === 0 || cartStore.loading"
+            @click="handleAddToCart(product)"
+            class="inline-flex items-center rounded-sm bg-success hover:bg-success-hover disabled:opacity-50 disabled:cursor-not-allowed px-2 py-1.5 text-xs font-medium text-white min-w-[28px] justify-center z-10"
+          >
+            <PlusIcon class="h-4 w-4" />
+          </button>
         </div>
         <div class="space-y-4 flex-grow">
           <p class="text-sm text-secondary">{{ product.description }}</p>
@@ -59,11 +66,14 @@
           >
             <TrashIcon class="h-3.5 w-3.5 text-white" />
           </button>
+
         </div>
       </div>
     </div>
 
-    <!-- Add Product Dialog -->
+  <!-- Mini Cart -->
+  <MiniCart />
+  <!-- Add Product Dialog -->
     <DialogComponent v-model="showAddDialog" title="Add New Product">
       <form @submit.prevent="handleAddProduct" class="space-y-4">
         <div class="space-y-2">
@@ -246,9 +256,12 @@ import {
 } from '@heroicons/vue/24/outline'
 import { useProductStore } from '@/stores/products'
 import type { Product } from '@/stores/products'
+import { useCartStore } from '@/stores/cart'
+import MiniCart from './MiniCart.vue'
 import DialogComponent from './DialogComponent.vue'
 
 const store = useProductStore()
+const cartStore = useCartStore()
 const searchQuery = ref('')
 const showAddDialog = ref(false)
 const showEditDialog = ref(false)
@@ -275,6 +288,8 @@ const filteredProducts = computed(() => {
 
 onMounted(async () => {
   await store.fetchProducts()
+  await cartStore.fetchCart()
+  cartStore.loadCartFromStorage()
 })
 
 function viewProduct(product: Product) {
@@ -328,6 +343,15 @@ async function handleDeleteProduct() {
     selectedProduct.value = null
   } catch (error) {
     console.error('Failed to delete product:', error)
+  }
+}
+
+async function handleAddToCart(product: Product) {
+  try {
+    await cartStore.addToCart(product.id, 1)
+    await store.fetchProducts() // refresh stock
+  } catch (e) {
+    // error handled in cartStore
   }
 }
 </script>

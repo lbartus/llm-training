@@ -1,0 +1,27 @@
+:root {
+  --color-success: 16 185 129;  /* Emerald 500 */
+  --color-success-hover: 5 150 105;  /* Emerald 600 */
+  --color-danger: 239 68 68;  /* Red 500 */
+  --color-primary: 17 24 39;  /* Gray 900 */
+  --color-secondary: 107 114 128;  /* Gray 500 */
+}
+
+.bg-success {
+  background-color: rgb(var(--color-success));
+}
+
+.bg-success-hover {
+  background-color: rgb(var(--color-success-hover));
+}
+
+.hover\:bg-success-hover:hover {
+  background-color: rgb(var(--color-success-hover));
+}
+
+.disabled\:opacity-50:disabled {
+  opacity: 0.5;
+}
+
+.disabled\:cursor-not-allowed:disabled {
+  cursor: not-allowed;
+}
